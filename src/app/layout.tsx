@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme-provider";
 
 export const metadata: Metadata = {
-  title: "EventSphere",
+  title: "EventMaster",
   description: "Your ultimate event management platform.",
 };
 

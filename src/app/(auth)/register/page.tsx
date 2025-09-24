@@ -41,7 +41,7 @@ export default function RegisterPage() {
             <Logo />
         </div>
         <CardTitle className="text-2xl">Create an Account</CardTitle>
-        <CardDescription>Join EventSphere to start managing and attending events.</CardDescription>
+        <CardDescription>Join EventMaster to start managing and attending events.</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>

@@ -80,7 +80,7 @@ export default function SettingsPage() {
             <CardHeader>
               <CardTitle>Notifications</CardTitle>
               <CardDescription>
-                Manage how you receive notifications from EventSphere.
+                Manage how you receive notifications from EventMaster.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
