@@ -42,6 +42,14 @@ export default function EditEventPage() {
   
   const form = useForm<EditEventFormValues>({
     resolver: zodResolver(editEventFormSchema),
+    defaultValues: {
+      name: '',
+      description: '',
+      time: '',
+      location: '',
+      category: '',
+      privacy: 'public',
+    },
   });
 
   useEffect(() => {
@@ -116,7 +124,7 @@ export default function EditEventPage() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Category</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select an event category" />
@@ -230,7 +238,7 @@ export default function EditEventPage() {
                         <FormControl>
                         <RadioGroup
                             onValueChange={field.onChange}
-                            defaultValue={field.value}
+                            value={field.value}
                             className="flex flex-col space-y-1"
                         >
                             <FormItem className="flex items-center space-x-3 space-y-0 rounded-md border p-4 hover:bg-accent/50 transition-colors">
