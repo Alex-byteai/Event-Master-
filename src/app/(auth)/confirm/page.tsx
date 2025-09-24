@@ -7,12 +7,21 @@ import { CheckCircle, XCircle, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Logo } from '@/components/logo';
+import { useToast } from '@/hooks/use-toast';
 
 export default function ConfirmPage() {
   const searchParams = useSearchParams();
   const status = searchParams.get('status');
+  const { toast } = useToast();
 
   const isSuccess = status !== 'expired';
+
+  const handleResend = () => {
+    toast({
+      title: 'Confirmation Resent',
+      description: 'A new confirmation email has been sent to your address.',
+    });
+  };
 
   return (
     <Card className="w-full max-w-md">
@@ -40,7 +49,7 @@ export default function ConfirmPage() {
             <CardDescription className="mb-6">
               This confirmation link has expired. Please request a new one.
             </CardDescription>
-            <Button variant="outline" className="w-full">
+            <Button variant="outline" className="w-full" onClick={handleResend}>
                 <Mail className="mr-2 h-4 w-4"/>
               Resend Confirmation Email
             </Button>

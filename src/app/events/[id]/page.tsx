@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import {
@@ -16,10 +18,23 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { InviteAttendeesModal } from '@/components/invite-attendees-modal';
+import { useToast } from '@/hooks/use-toast';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 
 export default function EventDetailPage({ params }: { params: { id: string } }) {
   const event = mockEvents.find(e => e.id === params.id);
   const currentUser = mockUsers[0];
+  const { toast } = useToast();
 
   if (!event) {
     notFound();
@@ -32,6 +47,21 @@ export default function EventDetailPage({ params }: { params: { id: string } }) 
     month: 'long',
     day: 'numeric',
   });
+
+  const handleConfirmAttendance = () => {
+    toast({
+      title: 'Attendance Confirmed!',
+      description: `You are now attending ${event.name}.`,
+    });
+  };
+
+  const handleCancelEvent = () => {
+    toast({
+      title: 'Event Cancelled',
+      description: `The event "${event.name}" has been cancelled.`,
+      variant: 'destructive',
+    });
+  };
 
   return (
     <div className="container mx-auto max-w-5xl">
@@ -139,15 +169,34 @@ export default function EventDetailPage({ params }: { params: { id: string } }) 
             <div className="space-y-2">
               <h3 className="font-semibold px-1">Organizer Tools</h3>
               <InviteAttendeesModal />
-              <Button variant="outline" className="w-full justify-start">
+              <Button variant="outline" className="w-full justify-start" onClick={() => toast({ title: "Edit Event", description: "This will open the event editor."})}>
                 <Edit className="mr-2 h-4 w-4" /> Edit Event
               </Button>
-              <Button variant="destructive" className="w-full justify-start">
-                <Trash2 className="mr-2 h-4 w-4" /> Cancel Event
-              </Button>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="destructive" className="w-full justify-start">
+                    <Trash2 className="mr-2 h-4 w-4" /> Cancel Event
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      This action cannot be undone. This will permanently cancel your event
+                      and notify all attendees.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Go Back</AlertDialogCancel>
+                    <AlertDialogAction onClick={handleCancelEvent}>
+                      Yes, Cancel Event
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
             </div>
           ) : (
-             <Button className="w-full" size="lg">Confirm Attendance</Button>
+             <Button className="w-full" size="lg" onClick={handleConfirmAttendance}>Confirm Attendance</Button>
           )}
         </div>
       </div>

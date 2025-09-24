@@ -30,6 +30,8 @@ export default function LoginPage() {
       description: 'Welcome back! Redirecting you to the dashboard...',
     });
     console.log(data);
+    // In a real app, you'd redirect after successful login
+    // window.location.href = '/';
   }
 
   return (
@@ -64,7 +66,7 @@ export default function LoginPage() {
                 <FormItem>
                   <div className="flex justify-between">
                     <FormLabel>Password</FormLabel>
-                    <Link href="#" className="text-sm font-medium text-primary hover:underline">
+                    <Link href="/forgot-password" className="text-sm font-medium text-primary hover:underline">
                       Forgot password?
                     </Link>
                   </div>

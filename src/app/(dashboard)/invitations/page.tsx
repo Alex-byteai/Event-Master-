@@ -1,9 +1,13 @@
+'use client';
+
 import { Mail, Check, X, Hourglass } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/empty-state';
 import { mockInvitations } from '@/lib/mock-data';
+import { useToast } from '@/hooks/use-toast';
+import type { Invitation } from '@/lib/types';
 
 const statusConfig = {
   pending: {
@@ -24,6 +28,8 @@ const statusConfig = {
 };
 
 export default function InvitationsPage() {
+  const { toast } = useToast();
+
   if (mockInvitations.length === 0) {
     return (
         <div className="flex h-[calc(100vh-10rem)] w-full items-center justify-center">
@@ -34,6 +40,14 @@ export default function InvitationsPage() {
             />
         </div>
     );
+  }
+
+  const handleInvitation = (invitation: Invitation, status: 'confirmed' | 'rejected') => {
+    // In a real app, you would update the state here
+    toast({
+        title: `Invitation ${status}`,
+        description: `You have ${status} the invitation to ${invitation.event.name}.`,
+    });
   }
 
   return (
@@ -65,10 +79,10 @@ export default function InvitationsPage() {
             </CardContent>
             {invitation.status === 'pending' && (
               <CardFooter className="flex justify-end gap-2">
-                <Button variant="outline">
+                <Button variant="outline" onClick={() => handleInvitation(invitation, 'rejected')}>
                   <X className="mr-2 h-4 w-4" /> Reject
                 </Button>
-                <Button>
+                <Button onClick={() => handleInvitation(invitation, 'confirmed')}>
                   <Check className="mr-2 h-4 w-4" /> Accept
                 </Button>
               </CardFooter>
