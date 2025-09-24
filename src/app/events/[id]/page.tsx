@@ -47,11 +47,13 @@ export default function EventDetailPage() {
   }
 
   const isOrganizer = event.organizer.id === currentUser.id;
-  const eventDate = new Date(event.date).toLocaleDateString('en-US', {
+  // By creating the date as UTC, we avoid timezone-related hydration errors.
+  const eventDate = new Date(`${event.date}T00:00:00Z`).toLocaleDateString('en-US', {
     weekday: 'long',
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    timeZone: 'UTC',
   });
 
   const handleConfirmAttendance = () => {
@@ -216,3 +218,4 @@ export default function EventDetailPage() {
     </div>
   );
 }
+
