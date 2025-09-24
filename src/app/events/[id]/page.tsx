@@ -1,7 +1,8 @@
+
 'use client';
 
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import {
   Calendar,
   MapPin,
@@ -31,8 +32,10 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 
-export default function EventDetailPage({ params }: { params: { id: string } }) {
-  const event = mockEvents.find(e => e.id === params.id);
+export default function EventDetailPage() {
+  const params = useParams();
+  const id = params.id as string;
+  const event = mockEvents.find(e => e.id === id);
   const currentUser = mockUsers[0];
   const { toast } = useToast();
 
