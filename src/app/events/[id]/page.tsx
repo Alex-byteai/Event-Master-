@@ -31,6 +31,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { BackButton } from '@/components/back-button';
 
 export default function EventDetailPage() {
   const params = useParams();
@@ -68,6 +69,9 @@ export default function EventDetailPage() {
 
   return (
     <div className="container mx-auto max-w-5xl">
+      <div className="mb-4">
+        <BackButton />
+      </div>
       <div className="relative mb-8 h-64 w-full overflow-hidden rounded-lg md:h-96">
         <Image
           src={event.imageUrl}

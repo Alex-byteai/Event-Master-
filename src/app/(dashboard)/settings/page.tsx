@@ -23,6 +23,8 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
+import { useTheme } from 'next-themes';
+import { useEffect } from 'react';
 
 const settingsFormSchema = z.object({
   eventReminders: z.boolean().default(true),
@@ -35,6 +37,7 @@ type SettingsFormValues = z.infer<typeof settingsFormSchema>;
 
 export default function SettingsPage() {
   const { toast } = useToast();
+  const { theme, setTheme } = useTheme();
 
   const form = useForm<SettingsFormValues>({
     resolver: zodResolver(settingsFormSchema),
@@ -42,9 +45,17 @@ export default function SettingsPage() {
       eventReminders: true,
       invitationNotifications: true,
       newsletter: false,
-      darkMode: false,
+      darkMode: theme === 'dark',
     },
   });
+
+  useEffect(() => {
+    form.setValue('darkMode', theme === 'dark');
+  }, [theme, form]);
+
+  const handleDarkModeChange = (isDark: boolean) => {
+    setTheme(isDark ? 'dark' : 'light');
+  };
 
   function onSubmit(data: SettingsFormValues) {
     toast({
@@ -158,8 +169,10 @@ export default function SettingsPage() {
                     <FormControl>
                       <Switch
                         checked={field.value}
-                        onCheckedChange={field.onChange}
-                        disabled
+                        onCheckedChange={(checked) => {
+                          field.onChange(checked);
+                          handleDarkModeChange(checked);
+                        }}
                       />
                     </FormControl>
                   </FormItem>
