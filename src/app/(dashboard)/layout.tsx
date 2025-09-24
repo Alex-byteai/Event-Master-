@@ -59,28 +59,36 @@ export default function DashboardLayout({
               </Button>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/" tooltip="Public Events">
-                <Calendar />
-                <span>Events</span>
-              </SidebarMenuButton>
+              <Link href="/">
+                <SidebarMenuButton tooltip="Public Events" className="w-full">
+                  <Calendar />
+                  <span>Events</span>
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/attending" tooltip="Attending">
-                <CalendarCheck />
-                <span>Attending</span>
-              </SidebarMenuButton>
+              <Link href="/attending">
+                <SidebarMenuButton tooltip="Attending" className="w-full">
+                  <CalendarCheck />
+                  <span>Attending</span>
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/managed" tooltip="Managed Events">
-                <Ticket />
-                <span>My Events</span>
-              </SidebarMenuButton>
+              <Link href="/managed">
+                <SidebarMenuButton tooltip="Managed Events" className="w-full">
+                  <Ticket />
+                  <span>My Events</span>
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton href="/invitations" tooltip="Invitations">
-                <Mail />
-                <span>Invitations</span>
-              </SidebarMenuButton>
+              <Link href="/invitations">
+                <SidebarMenuButton tooltip="Invitations" className="w-full">
+                  <Mail />
+                  <span>Invitations</span>
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
