@@ -51,7 +51,7 @@ export default function DashboardLayout({
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <Button asChild className="w-full justify-start" variant="default" size="lg">
+              <Button asChild className="w-full justify-start shadow-lg bg-gradient-to-r from-primary to-primary/80 text-primary-foreground hover:from-primary/90 hover:to-primary/70 transition-all transform hover:scale-105" size="lg">
                 <Link href="/events/create">
                   <PlusCircle />
                   <span>Create Event</span>

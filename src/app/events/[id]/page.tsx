@@ -1,8 +1,9 @@
 
+
 'use client';
 
 import Image from 'next/image';
-import { notFound, useParams } from 'next/navigation';
+import { notFound, useParams, useRouter } from 'next/navigation';
 import {
   Calendar,
   MapPin,
@@ -35,6 +36,7 @@ import { BackButton } from '@/components/back-button';
 
 export default function EventDetailPage() {
   const params = useParams();
+  const router = useRouter();
   const id = params.id as string;
   const event = mockEvents.find(e => e.id === id);
   const currentUser = mockUsers[0];
@@ -65,6 +67,10 @@ export default function EventDetailPage() {
       description: `The event "${event.name}" has been cancelled.`,
       variant: 'destructive',
     });
+  };
+  
+  const handleEditEvent = () => {
+    router.push(`/events/${event.id}/edit`);
   };
 
   return (
@@ -176,7 +182,7 @@ export default function EventDetailPage() {
             <div className="space-y-2">
               <h3 className="font-semibold px-1">Organizer Tools</h3>
               <InviteAttendeesModal />
-              <Button variant="outline" className="w-full justify-start" onClick={() => toast({ title: "Edit Event", description: "This will open the event editor."})}>
+              <Button variant="outline" className="w-full justify-start" onClick={handleEditEvent}>
                 <Edit className="mr-2 h-4 w-4" /> Edit Event
               </Button>
               <AlertDialog>
