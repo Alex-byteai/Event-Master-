@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "tech-conference",
+      "description": "People at a modern technology conference.",
+      "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0ZWNoJTIwY29uZmVyZW5jZXxlbnwwfHx8fDE3NTg2Nzc4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tech conference"
+    },
+    {
+      "id": "music-festival",
+      "description": "A crowd at a vibrant music festival.",
+      "imageUrl": "https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bXVzaWMlMjBmZXN0aXZhbHxlbnwwfHx8fDE3NTg1ODMyODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "music festival"
+    },
+    {
+      "id": "business-networking",
+      "description": "Professionals networking at a corporate event.",
+      "imageUrl": "https://images.unsplash.com/photo-1515169067868-5387ec356754?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMG5ldHdvcmtpbmd8ZW58MHx8fHwxNzU4NTgyODExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business networking"
+    },
+    {
+      "id": "art-exhibition",
+      "description": "People admiring artwork at a gallery.",
+      "imageUrl": "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhcnQlMjBleGhpYml0aW9ufGVufDB8fHx8MTc1ODYzNDk3OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "art exhibition"
+    },
+    {
+      "id": "sports-match",
+      "description": "A stadium during a sports match.",
+      "imageUrl": "https://images.unsplash.com/photo-1659617929571-98383e4baf82?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzcG9ydHMlMjBzdGFkaXVtfGVufDB8fHx8MTc1ODU5NzM0M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sports stadium"
+    },
+    {
+      "id": "community-workshop",
+      "description": "A group of people in a collaborative workshop.",
+      "imageUrl": "https://images.unsplash.com/photo-1556866149-a42ffe6478ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb21tdW5pdHklMjB3b3Jrc2hvcHxlbnwwfHx8fDE3NTg2MjUxOTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "community workshop"
+    },
+    {
+      "id": "wedding-reception",
+      "description": "An elegantly decorated wedding reception.",
+      "imageUrl": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwcmVjZXB0aW9ufGVufDB8fHx8MTc1ODU4NTU5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding reception"
+    },
+    {
+      "id": "charity-gala",
+      "description": "A formal charity gala dinner.",
+      "imageUrl": "https://images.unsplash.com/photo-1631901589746-219fcffbdd29?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2hhcml0eSUyMGdhbGF8ZW58MHx8fHwxNzU4NjU3MjUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "charity gala"
+    }
+  ]
 }

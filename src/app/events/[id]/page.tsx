@@ -1,0 +1,156 @@
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import {
+  Calendar,
+  MapPin,
+  Clock,
+  Users,
+  Edit,
+  Trash2,
+  Globe,
+  Lock,
+} from 'lucide-react';
+import { mockEvents, mockUsers } from '@/lib/mock-data';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { InviteAttendeesModal } from '@/components/invite-attendees-modal';
+
+export default function EventDetailPage({ params }: { params: { id: string } }) {
+  const event = mockEvents.find(e => e.id === params.id);
+  const currentUser = mockUsers[0];
+
+  if (!event) {
+    notFound();
+  }
+
+  const isOrganizer = event.organizer.id === currentUser.id;
+  const eventDate = new Date(event.date).toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+
+  return (
+    <div className="container mx-auto max-w-5xl">
+      <div className="relative mb-8 h-64 w-full overflow-hidden rounded-lg md:h-96">
+        <Image
+          src={event.imageUrl}
+          alt={event.name}
+          fill
+          className="object-cover"
+          data-ai-hint={event.imageHint}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+        <div className="absolute bottom-0 left-0 p-6">
+          <h1 className="text-3xl font-bold tracking-tight text-white md:text-5xl font-headline">
+            {event.name}
+          </h1>
+          <Badge variant="secondary" className="mt-2 text-sm">
+            {event.category.charAt(0).toUpperCase() + event.category.slice(1)}
+          </Badge>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="md:col-span-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>About this event</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground">{event.description}</p>
+            </CardContent>
+          </Card>
+
+          <Card className="mt-8">
+            <CardHeader>
+              <CardTitle>Attendees ({event.attendees.length})</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="flex flex-wrap gap-4">
+                {event.attendees.map(attendee => (
+                  <div key={attendee.id} className="flex flex-col items-center gap-2">
+                    <Avatar>
+                      <AvatarImage src={attendee.avatarUrl} alt={attendee.name} />
+                      <AvatarFallback>{attendee.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <span className="text-xs text-muted-foreground">{attendee.name}</span>
+                  </div>
+                ))}
+                {event.attendees.length === 0 && (
+                    <p className="text-sm text-muted-foreground">No attendees have confirmed yet.</p>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="space-y-6">
+          <Card>
+            <CardContent className="p-6 space-y-4">
+              <div className="flex items-start gap-4">
+                <Calendar className="h-5 w-5 mt-1 text-primary" />
+                <div>
+                  <h3 className="font-semibold">Date</h3>
+                  <p className="text-muted-foreground">{eventDate}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <Clock className="h-5 w-5 mt-1 text-primary" />
+                <div>
+                  <h3 className="font-semibold">Time</h3>
+                  <p className="text-muted-foreground">{event.time}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <MapPin className="h-5 w-5 mt-1 text-primary" />
+                <div>
+                  <h3 className="font-semibold">Location</h3>
+                  <p className="text-muted-foreground">{event.location}</p>
+                </div>
+              </div>
+               <div className="flex items-start gap-4">
+                {event.privacy === 'public' ? <Globe className="h-5 w-5 mt-1 text-primary" /> : <Lock className="h-5 w-5 mt-1 text-primary" />}
+                <div>
+                  <h3 className="font-semibold">Privacy</h3>
+                  <p className="text-muted-foreground">{event.privacy === 'public' ? 'Public Event' : 'Private Event'}</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card>
+            <CardHeader className="flex flex-row items-center gap-4 space-y-0">
+                <Avatar>
+                    <AvatarImage src={event.organizer.avatarUrl} alt={event.organizer.name} />
+                    <AvatarFallback>{event.organizer.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div>
+                    <h3 className="font-semibold">Organizer</h3>
+                    <p className="text-sm text-muted-foreground">{event.organizer.name}</p>
+                </div>
+            </CardHeader>
+          </Card>
+
+          {isOrganizer ? (
+            <div className="space-y-2">
+              <h3 className="font-semibold px-1">Organizer Tools</h3>
+              <InviteAttendeesModal />
+              <Button variant="outline" className="w-full justify-start">
+                <Edit className="mr-2 h-4 w-4" /> Edit Event
+              </Button>
+              <Button variant="destructive" className="w-full justify-start">
+                <Trash2 className="mr-2 h-4 w-4" /> Cancel Event
+              </Button>
+            </div>
+          ) : (
+             <Button className="w-full" size="lg">Confirm Attendance</Button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
